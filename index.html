@@ -1437,16 +1437,26 @@ figure.figure { margin-inline: 0; }
   }
   const info = document.getElementById('ginfo'), infoDefault = info.innerHTML;
   const linkHtml = ([l, h]) => `<a class="go" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}${h.startsWith('http') ? ' ↗' : ' →'}</a>`;
-  function setInfo() {
-    const i = sel >= 0 ? sel : hover;
-    if (i < 0) { info.innerHTML = infoDefault; return; }
+  function infoHtml(i, pinned) {
+    if (i < 0) return infoDefault;
     const n = nodes[i];
-    if (n.k === 'work') {
-      info.innerHTML = `<b style="color:var(--dark-ink)">${esc(n.work.name)}</b> · ${n.work.w.length} keywords<div class="ents"><span class="ent">${linkHtml(n.work.links[0])}</span></div>`;
-      return;
-    }
+    if (n.k === 'work') return `<b style="color:var(--dark-ink)">${esc(n.work.name)}</b> · ${n.work.w.length} keywords<div class="ents"><span class="ent">${linkHtml(n.work.links[0])}</span></div>`;
     const ents = n.in.map(wk => `<span class="ent">${esc(wk.label)}${linkHtml(wk.links[0])}</span>`).join('');
-    info.innerHTML = `<b style="color:var(--${n.k})">${esc(n.w)}</b> · ${({ cs: 'computing', lang: 'language' })[n.k] || n.k} · ${sel >= 0 ? 'pinned' : 'click to pin'}<div class="ents">${ents}</div>`;
+    return `<b style="color:var(--${n.k})">${esc(n.w)}</b> · ${({ cs: 'computing', lang: 'language' })[n.k] || n.k} · ${pinned ? 'pinned' : 'click to pin'}<div class="ents">${ents}</div>`;
+  }
+  function setInfo() { const i = sel >= 0 ? sel : hover; info.innerHTML = infoHtml(i, sel >= 0); }
+  /* Hold the info area at its tallest possible height so the prompt row above it never shifts */
+  function reserveInfo() {
+    if (!info.clientWidth) return;
+    const m = info.cloneNode(false); m.removeAttribute('id'); m.removeAttribute('aria-live');
+    m.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${info.clientWidth}px;min-height:0`;
+    info.parentNode.appendChild(m);
+    let h = 0;
+    for (let i = -1; i < nodes.length; i++) { m.innerHTML = infoHtml(i, true); h = Math.max(h, m.offsetHeight); }
+    m.remove();
+    // Cap the reserved space so it never buries the graph on a phone; longer lists scroll inside it.
+    const cap = Math.max(100, Math.round(innerHeight * .16)), r = Math.min(h, cap);
+    info.style.minHeight = info.style.maxHeight = r + 'px'; info.style.overflowY = h > cap ? 'auto' : '';
   }
   let down = null;
   wg.addEventListener('pointermove', ev => {
@@ -1613,6 +1623,7 @@ figure.figure { margin-inline: 0; }
     if (!settled) { GW = 0; seed = 7; }
     measure();
     if (!settled) { for (let i = 0; i < 500; i++) tick(1 - i / 600); setHomes(); settled = true; }
+    reserveInfo();
     update();
   }
   function relayout() { if (current === 'home') layoutHome(); else { numberLines(VIEWS[current]); } }
