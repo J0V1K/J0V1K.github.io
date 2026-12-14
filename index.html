@@ -370,8 +370,19 @@ figure.figure { margin-inline: 0; }
 .glegend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
 .glegend i.box { border-radius: 1px; background: none; border: 1px solid var(--dark-ink); }
 .ginfo b { font-weight: 500; }
-.ginfo .ents { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
-.ginfo .ent { color: var(--dark-ink); white-space: nowrap; }
+.ginfo { color: var(--dark-ink); }
+.ginfo .ln { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ginfo .cm { color: var(--dark-dim); }
+.ginfo .kw { color: var(--dark-dim); }
+.ginfo .ents { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30ch), 1fr)); gap: 0 24px; }
+.ginfo .ent { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; min-width: 0; }
+.ginfo .ent .nm { overflow: hidden; text-overflow: ellipsis; }
+.ginfo .links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.ginfo .go { border: 0; padding: 0; margin: 0; font-size: inherit; border-radius: 0; }
+.ginfo .go:hover { background: none; text-decoration: underline; }
+.ginfo .cur { display: inline-block; width: .6em; height: 1.05em; margin-left: 4px; vertical-align: -2px; background: var(--dark-ink); animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ginfo .cur { animation: none; } }
 .go { color: var(--cs); text-decoration: none; border: 1px solid rgba(124,198,234,.35); border-radius: 4px; padding: 0 5px; margin-left: 4px; font-size: 11.5px; }
 .go:hover { background: rgba(124,198,234,.14); }
 .hint { position: fixed; z-index: 5; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: var(--ha, 1); pointer-events: none; font: 12px var(--font-mono); color: var(--ink-soft); background: rgba(253,253,251,.94); border: 1px solid rgba(0,0,0,.14); border-radius: 999px; padding: 4px 12px; white-space: nowrap; }
@@ -1437,12 +1448,17 @@ figure.figure { margin-inline: 0; }
   }
   const info = document.getElementById('ginfo'), infoDefault = info.innerHTML;
   const linkHtml = ([l, h]) => `<a class="go" href="${h}"${h.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${l}${h.startsWith('http') ? ' ↗' : ' →'}</a>`;
+  const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const PS = '<span class="prompt"><b>javokhir@stanford</b>:~$ </span>';
+  const catLine = (path, color) => `<div class="ln">${PS}<span class="cmd">cat <span style="color:${color}">${path}</span></span></div>`;
   function infoHtml(i, pinned) {
-    if (i < 0) return infoDefault;
+    if (i < 0) return `${catLine('README.txt', 'var(--dark-ink)')}<div class="cm"># hover a word or box to read it; click to pin it<span class="cur" aria-hidden="true"></span></div>`;
     const n = nodes[i];
-    if (n.k === 'work') return `<b style="color:var(--dark-ink)">${esc(n.work.name)}</b> · ${n.work.w.length} keywords<div class="ents"><span class="ent">${linkHtml(n.work.links[0])}</span></div>`;
-    const ents = n.in.map(wk => `<span class="ent">${esc(wk.label)}${linkHtml(wk.links[0])}</span>`).join('');
-    return `<b style="color:var(--${n.k})">${esc(n.w)}</b> · ${({ cs: 'computing', lang: 'language' })[n.k] || n.k} · ${pinned ? 'pinned' : 'click to pin'}<div class="ents">${ents}</div>`;
+    const pin = pinned ? 'pinned, click again to unpin' : 'click to pin';
+    if (n.k === 'work') return `${catLine(`filings/${slug(n.work.label)}.txt`, 'var(--dark-ink)')}<div class="cm"># ${esc(n.work.name)} · ${pin}</div><div class="kw">keywords: ${n.work.w.map(esc).join(', ')}</div><div class="links">${n.work.links.map(linkHtml).join('')}</div>`;
+    const kind = ({ cs: 'computing', lang: 'language' })[n.k] || n.k;
+    const ents = n.in.map(wk => `<span class="ent"><span class="nm">${esc(wk.label)}</span>${linkHtml(wk.links[0])}</span>`).join('');
+    return `${catLine(`keywords/${slug(n.w)}.txt`, `var(--${n.k})`)}<div class="cm"># ${kind} · ${n.in.length} ${n.in.length === 1 ? 'filing' : 'filings'} · ${pin}</div><div class="ents">${ents}</div>`;
   }
   function setInfo() { const i = sel >= 0 ? sel : hover; info.innerHTML = infoHtml(i, sel >= 0); }
   /* Hold the info area at its tallest possible height so the prompt row above it never shifts */
@@ -1624,6 +1640,7 @@ figure.figure { margin-inline: 0; }
     measure();
     if (!settled) { for (let i = 0; i < 500; i++) tick(1 - i / 600); setHomes(); settled = true; }
     reserveInfo();
+    if (!info.innerHTML) setInfo();
     update();
   }
   function relayout() { if (current === 'home') layoutHome(); else { numberLines(VIEWS[current]); } }
