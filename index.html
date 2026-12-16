@@ -1284,23 +1284,23 @@ figure.figure { margin-inline: 0; }
 
   /* ---------- Graph data: works (boxed) linked to their keywords ---------- */
   const works = [
-    { label: 'Opening Brief', name: "Opening Brief, page 1", links: [['Page 1', '#brief']], w: ['law', 'courts', 'linguistics', 'evaluation', 'generative AI', 'AI governance', 'AI safety', 'access to justice', 'institutional capacity'] },
-    { label: 'Detection Objection', name: 'Detection Objection: generative AI in state civil courts (Ex. A)', links: [['Ex. A', '#ex-a'], ['Publication', '#toa-a'], ['Paper', 'https://dho.stanford.edu/wp-content/uploads/GenAI_Courts.pdf'], ['Project page', 'https://detection-objection.reglabapp.com/']], w: ['law', 'courts', 'detection', 'datasets', 'PhantomDocket', 'evaluation', 'generative AI', 'institutional capacity'] },
-    { label: 'PhantomDocket', name: 'PhantomDocket: court filings with verified AI use (Ex. A-1)', links: [['Ex. A-1', '#ex-a1'], ['Dataset', 'https://huggingface.co/datasets/Arifov/PhantomDocket'], ['Publication', '#toa-e']], w: ['law', 'courts', 'datasets', 'detection', 'benchmarks', 'generative AI'] },
-    { label: 'Legal Retrieval Benchmark', name: 'Legal Retrieval Benchmark: Bar Exam QA and Housing Statute QA (Ex. B)', links: [['Ex. B', '#ex-b'], ['Publication', '#toa-b'], ['Paper', 'https://doi.org/10.1145/3709025.3712219']], w: ['law', 'legal research', 'statutory law', 'housing law', 'retrieval', 'benchmarks', 'evaluation', 'generative AI', 'access to justice'] },
-    { label: 'Eviction Defense Tool', name: 'Eviction Defense Tool: flagging defects in eviction notices (Ex. I)', links: [['Ex. I', '#ex-i'], ['Class report', 'https://justiceinnovation.law.stanford.edu/ai-for-legal-help-2026-class-report-scoping-building-and-testing-new-legal-aid-tech-systems/']], w: ['law', 'housing law', 'courts', 'generative AI', 'human supervision', 'access to justice'] },
-    { label: 'ECHR Guides', name: 'ECHR Guides: how legal guidance changes over time (Ex. C)', links: [['Ex. C', '#ex-c']], w: ['law', 'legal research'] },
-    { label: 'Graphika Retrieval', name: 'Graphika Retrieval: applied science at Graphika (Ex. K)', links: [['Ex. K', '#ex-k']], w: ['linguistics', 'retrieval', 'embeddings', 'evaluation', 'generative AI'] },
-    { label: 'Subliminal Shuffling', name: 'Subliminal Shuffling: what carries a subliminal signal (Ex. G)', links: [['Ex. G', '#ex-g'], ['Code', 'https://github.com/J0V1K/mechinterp-project']], w: ['interpretability', 'training', 'generative AI', 'AI safety'] },
-    { label: 'EHR Bias Audit', name: 'EHR Bias Audit: implicit bias in AI-generated discharge summaries (Ex. H)', links: [['Ex. H', '#ex-h'], ['Code', 'https://github.com/J0V1K/ehr-bias-analysis-329r']], w: ['embeddings', 'evaluation', 'generative AI', 'discrimination'] },
-    { label: 'Xaliwar', name: 'Xaliwar: a constructed language (Ex. E)', links: [['Ex. E', '#ex-e']], w: ['linguistics', 'constructed languages', 'syntax'] },
-    { label: 'Cite-Graph Pretraining', name: 'Cite-Graph Pretraining: structure-aware pretraining for legal retrieval (Ex. F)', links: [['Ex. F', '#ex-f']], w: ['law', 'legal research', 'statutory law', 'training', 'retrieval', 'generative AI'] },
-    { label: 'MindMap', name: 'MindMap: clustering student responses for discussion (Ex. J)', links: [['Ex. J', '#ex-j']], w: ['education', 'clustering', 'embeddings', 'evaluation', 'generative AI'] },
-    { label: 'Capacity Before Control', name: 'Capacity Before Control (Machina, Issue 3)', links: [['Read', 'https://online.fliphtml5.com/symsyssociety/Machina_issue3/'], ['Publication', '#toa-d']], w: ['law', 'generative AI', 'AI governance', 'institutional capacity'] },
-    { label: 'Infinite Story', name: 'Infinite Story: generative AI in an intro programming assignment (Ex. D)', links: [['Ex. D', '#ex-d'], ['Nifty', 'https://nifty.stanford.edu/2025/piech-infinite-story/'], ['CS 106A', 'https://web.stanford.edu/class/archive/cs/cs106a/cs106a.1258/assignments/4-infinitestory/'], ['Publication', '#toa-c']], w: ['education', 'generative AI', 'AI ethics'] },
-    { label: 'Man or Machine?', name: 'SLE 99: Man or Machine? (student-led seminar)', links: [['Syllabus', '#sle-99'], ['Service', '#teaching']], w: ['education', 'generative AI', 'machine minds', 'AI ethics'] },
-    { label: 'Teaching', name: 'Teaching record', links: [['Service', '#teaching'], ['Section notes', '#section-notes']], w: ['education', 'AI ethics'] },
-    { label: 'Service', name: 'Fellowships and reviewing', links: [['Service', '#fellowships']], w: ['law', 'legal research', 'education', 'AI governance'] }
+    { label: 'Opening Brief', d: 'Who I am and what I study: how AI is entering legal institutions, and how to build legal technology that improves access to justice safely.', name: "Opening Brief, page 1", links: [['Page 1', '#brief']], w: ['law', 'courts', 'linguistics', 'evaluation', 'generative AI', 'AI governance', 'AI safety', 'access to justice', 'institutional capacity'] },
+    { label: 'Detection Objection', d: 'How much of what is filed in state court is now drafted with AI? We calibrate detectors on legal text and estimate prevalence across 127,518 complaints in four trial courts.', name: 'Detection Objection: generative AI in state civil courts (Ex. A)', links: [['Ex. A', '#ex-a'], ['Publication', '#toa-a'], ['Paper', 'https://dho.stanford.edu/wp-content/uploads/GenAI_Courts.pdf'], ['Project page', 'https://detection-objection.reglabapp.com/']], w: ['law', 'courts', 'detection', 'datasets', 'PhantomDocket', 'evaluation', 'generative AI', 'institutional capacity'] },
+    { label: 'PhantomDocket', d: 'A public dataset of 980 court filings with verified AI use, traced from judges\' rulings on hallucinated citations, plus same-case controls.', name: 'PhantomDocket: court filings with verified AI use (Ex. A-1)', links: [['Ex. A-1', '#ex-a1'], ['Dataset', 'https://huggingface.co/datasets/Arifov/PhantomDocket'], ['Publication', '#toa-e']], w: ['law', 'courts', 'datasets', 'detection', 'benchmarks', 'generative AI'] },
+    { label: 'Legal Retrieval Benchmark', d: 'Two benchmarks showing legal retrieval takes reasoning: Bar Exam QA and Housing Statute QA, which I built from state housing codes in 50+ jurisdictions.', name: 'Legal Retrieval Benchmark: Bar Exam QA and Housing Statute QA (Ex. B)', links: [['Ex. B', '#ex-b'], ['Publication', '#toa-b'], ['Paper', 'https://doi.org/10.1145/3709025.3712219']], w: ['law', 'legal research', 'statutory law', 'housing law', 'retrieval', 'benchmarks', 'evaluation', 'generative AI', 'access to justice'] },
+    { label: 'Eviction Defense Tool', d: 'A legal aid tool that flags defects in eviction notices, guides client interviews, and drafts filings, with attorney review at each step.', name: 'Eviction Defense Tool: flagging defects in eviction notices (Ex. I)', links: [['Ex. I', '#ex-i'], ['Class report', 'https://justiceinnovation.law.stanford.edu/ai-for-legal-help-2026-class-report-scoping-building-and-testing-new-legal-aid-tech-systems/']], w: ['law', 'housing law', 'courts', 'generative AI', 'human supervision', 'access to justice'] },
+    { label: 'ECHR Guides', d: 'A versioned dataset of European Court of Human Rights case-law guides, tracking about 1,000 citation additions and removals across 38 guides.', name: 'ECHR Guides: how legal guidance changes over time (Ex. C)', links: [['Ex. C', '#ex-c']], w: ['law', 'legal research'] },
+    { label: 'Graphika Retrieval', d: 'Embedding and retrieval pipelines over 1.38 million social media posts, used to evaluate multilingual clustering and frontier models on analyst tasks.', name: 'Graphika Retrieval: applied science at Graphika (Ex. K)', links: [['Ex. K', '#ex-k']], w: ['linguistics', 'retrieval', 'embeddings', 'evaluation', 'generative AI'] },
+    { label: 'Subliminal Shuffling', d: 'What carries a subliminal signal between models: single tokens, n-grams, or sequence order? Fine-tuning Qwen2.5-7B on shuffled data to find out.', name: 'Subliminal Shuffling: what carries a subliminal signal (Ex. G)', links: [['Ex. G', '#ex-g'], ['Code', 'https://github.com/J0V1K/mechinterp-project']], w: ['interpretability', 'training', 'generative AI', 'AI safety'] },
+    { label: 'EHR Bias Audit', d: 'Do AI-written discharge summaries inherit racial disparities? Comparing word use by race in 100,000+ MIMIC-IV notes against GPT-3.5 rewrites.', name: 'EHR Bias Audit: implicit bias in AI-generated discharge summaries (Ex. H)', links: [['Ex. H', '#ex-h'], ['Code', 'https://github.com/J0V1K/ehr-bias-analysis-329r']], w: ['embeddings', 'evaluation', 'generative AI', 'discrimination'] },
+    { label: 'Xaliwar', d: 'An agglutinative constructed language with honorific prefixes, an obviative third person, and inferential moods, built for LING 173.', name: 'Xaliwar: a constructed language (Ex. E)', links: [['Ex. E', '#ex-e']], w: ['linguistics', 'constructed languages', 'syntax'] },
+    { label: 'Cite-Graph Pretraining', d: 'Packing California landlord-tenant statutes by their citation graph during pretraining, to test whether structure-aware context helps legal retrieval.', name: 'Cite-Graph Pretraining: structure-aware pretraining for legal retrieval (Ex. F)', links: [['Ex. F', '#ex-f']], w: ['law', 'legal research', 'statutory law', 'training', 'retrieval', 'generative AI'] },
+    { label: 'MindMap', d: 'Clustering short student answers so teachers can set up discussions: GPT-4o prompting vs. embeddings vs. LLooM concept induction.', name: 'MindMap: clustering student responses for discussion (Ex. J)', links: [['Ex. J', '#ex-j']], w: ['education', 'clustering', 'embeddings', 'evaluation', 'generative AI'] },
+    { label: 'Capacity Before Control', d: 'My policy brief in Machina, Issue 3 (Stanford Symbolic Systems Society, 2026), on institutional capacity for AI governance.', name: 'Capacity Before Control (Machina, Issue 3)', links: [['Read', 'https://online.fliphtml5.com/symsyssociety/Machina_issue3/'], ['Publication', '#toa-d']], w: ['law', 'generative AI', 'AI governance', 'institutional capacity'] },
+    { label: 'Infinite Story', d: 'A choose-your-own-adventure assignment where a language model writes unwritten scenes. I co-authored it and wrote its ethics component.', name: 'Infinite Story: generative AI in an intro programming assignment (Ex. D)', links: [['Ex. D', '#ex-d'], ['Nifty', 'https://nifty.stanford.edu/2025/piech-infinite-story/'], ['CS 106A', 'https://web.stanford.edu/class/archive/cs/cs106a/cs106a.1258/assignments/4-infinitestory/'], ['Publication', '#toa-c']], w: ['education', 'generative AI', 'AI ethics'] },
+    { label: 'Man or Machine?', d: 'A student-led seminar on what is human and what is machine, reading computer science, philosophy, and critical theory together.', name: 'SLE 99: Man or Machine? (student-led seminar)', links: [['Syllabus', '#sle-99'], ['Service', '#teaching']], w: ['education', 'generative AI', 'machine minds', 'AI ethics'] },
+    { label: 'Teaching', d: 'Teaching computer science at Stanford to 145+ students, with section notes on binary trees and more.', name: 'Teaching record', links: [['Service', '#teaching'], ['Section notes', '#section-notes']], w: ['education', 'AI ethics'] },
+    { label: 'Service', d: 'Fellowships I have held and the venues I review for.', name: 'Fellowships and reviewing', links: [['Service', '#fellowships']], w: ['law', 'legal research', 'education', 'AI governance'] }
   ];
   const ANCHOR = { 'law': -1, 'generative AI': 1 };
   const LAW = ['law', 'courts', 'legal research', 'statutory law', 'housing law', 'access to justice', 'AI governance', 'institutional capacity'];
@@ -1451,16 +1451,19 @@ figure.figure { margin-inline: 0; }
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
   const PS = '<span class="prompt"><b>javokhir@stanford</b>:~$ </span>';
   const catLine = (path, color) => `<div class="ln">${PS}<span class="cmd">cat <span style="color:${color}">${path}</span></span></div>`;
-  function infoHtml(i, pinned) {
-    if (i < 0) return `${catLine('README.txt', 'var(--dark-ink)')}<div class="cm"># hover a word or box to read it; click to pin it<span class="cur" aria-hidden="true"></span></div>`;
+  function infoHtml(i) {
+    if (i < 0) return `${catLine('README.txt', 'var(--dark-ink)')}<div class="cm"># hover a box or word to read about it; click a box to open it<span class="cur" aria-hidden="true"></span></div>`;
     const n = nodes[i];
-    const pin = pinned ? 'pinned, click again to unpin' : 'click to pin';
-    if (n.k === 'work') return `${catLine(`filings/${slug(n.work.label)}.txt`, 'var(--dark-ink)')}<div class="cm"># ${esc(n.work.name)} · ${pin}</div><div class="kw">keywords: ${n.work.w.map(esc).join(', ')}</div><div class="links">${n.work.links.map(linkHtml).join('')}</div>`;
+    if (n.k === 'work') {
+      const [l, h] = n.work.links[0];
+      return `${catLine(`filings/${slug(n.work.label)}.txt`, 'var(--dark-ink)')}<div class="cm"># ${esc(l)} · ${touchArmed === i ? 'tap again to open' : 'click to open'} ${h.startsWith('http') ? '↗' : '→'}</div><div>${esc(n.work.d || n.work.name)}</div>`;
+    }
     const kind = ({ cs: 'computing', lang: 'language' })[n.k] || n.k;
-    const ents = n.in.map(wk => `<span class="ent"><span class="nm">${esc(wk.label)}</span>${linkHtml(wk.links[0])}</span>`).join('');
-    return `${catLine(`keywords/${slug(n.w)}.txt`, `var(--${n.k})`)}<div class="cm"># ${kind} · ${n.in.length} ${n.in.length === 1 ? 'filing' : 'filings'} · ${pin}</div><div class="ents">${ents}</div>`;
+    return `${catLine(`keywords/${slug(n.w)}.txt`, `var(--${n.k})`)}<div class="cm"># ${kind} · ${n.in.length} ${n.in.length === 1 ? 'filing' : 'filings'}</div><div>${n.in.map(wk => esc(wk.label)).join(', ')}</div>`;
   }
-  function setInfo() { const i = sel >= 0 ? sel : hover; info.innerHTML = infoHtml(i, sel >= 0); }
+  let touchArmed = -1;
+  function setInfo() { info.innerHTML = infoHtml(hover); }
+  function openWork(w) { const h = w.links[0][1]; if (h.startsWith('#')) go(h); else window.open(h, '_blank', 'noopener'); }
   /* Hold the info area at its tallest possible height so the prompt row above it never shifts */
   function reserveInfo() {
     if (!info.clientWidth) return;
@@ -1468,7 +1471,8 @@ figure.figure { margin-inline: 0; }
     m.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${info.clientWidth}px;min-height:0`;
     info.parentNode.appendChild(m);
     let h = 0;
-    for (let i = -1; i < nodes.length; i++) { m.innerHTML = infoHtml(i, true); h = Math.max(h, m.offsetHeight); }
+    for (let i = -1; i < nodes.length; i++) { touchArmed = i; m.innerHTML = infoHtml(i); h = Math.max(h, m.offsetHeight); }
+    touchArmed = -1;
     m.remove();
     // Cap the reserved space so it never buries the graph on a phone; longer lists scroll inside it.
     const cap = Math.max(100, Math.round(innerHeight * .16)), r = Math.min(h, cap);
@@ -1483,13 +1487,13 @@ figure.figure { margin-inline: 0; }
       if (down && down.moved) { wg.classList.add('dragging'); nodes[drag].x = p.x; nodes[drag].y = p.y; }
       return;
     }
-    wg.classList.toggle('over', p.i >= 0);
+    wg.classList.toggle('over', p.i >= 0 && nodes[p.i].k === 'work');
     if (p.i !== hover) { hover = p.i; setInfo(); }
   });
-  wg.addEventListener('pointerleave', () => { cursor = null; if (drag < 0) { hover = -1; wg.classList.remove('over'); setInfo(); } });
+  wg.addEventListener('pointerleave', ev => { if (ev.pointerType !== 'mouse') return; cursor = null; if (drag < 0) { hover = -1; wg.classList.remove('over'); setInfo(); } });
   wg.addEventListener('pointerdown', ev => {
     const p = pick(ev);
-    down = { x: ev.clientX, y: ev.clientY, moved: false, i: p.i };
+    down = { x: ev.clientX, y: ev.clientY, moved: false, i: p.i, touch: ev.pointerType !== 'mouse' };
     if (p.i < 0) return;
     drag = p.i; wg.setPointerCapture(ev.pointerId);
   });
@@ -1497,8 +1501,15 @@ figure.figure { margin-inline: 0; }
     const d = down; down = null; drag = -1; wg.classList.remove('dragging');
     if (d && d.moved) { settleUntil = performance.now() + 1400; pendingHomes = true; }
     if (!d || d.moved) return;
-    if (d.i >= 0 && nodes[d.i].k === 'work') { const h = nodes[d.i].work.links[0][1]; if (h.startsWith('#')) go(h); return; }
-    sel = (d.i >= 0 && d.i !== sel) ? d.i : -1; setInfo();
+    // Mouse: hovering already showed the description, so a click opens the work.
+    // Touch: the first tap shows the description; a second tap on the same box opens it.
+    if (d.touch) {
+      const again = d.i >= 0 && d.i === touchArmed;
+      touchArmed = d.i >= 0 && nodes[d.i].k === 'work' ? d.i : -1; hover = d.i; setInfo();
+      if (again) { touchArmed = -1; openWork(nodes[d.i].work); }
+      return;
+    }
+    if (d.i >= 0 && nodes[d.i].k === 'work') openWork(nodes[d.i].work);
   };
   wg.addEventListener('pointerup', endDrag); wg.addEventListener('pointercancel', endDrag);
 
@@ -1569,7 +1580,7 @@ figure.figure { margin-inline: 0; }
     wg.style.pointerEvents = live ? 'auto' : 'none';
     papers.style.pointerEvents = live ? 'none' : '';
     gpanel.classList.toggle('live', live);
-    if (!live && (hover >= 0 || sel >= 0)) { hover = -1; sel = -1; setInfo(); }
+    if (!live && hover >= 0) { hover = -1; touchArmed = -1; setInfo(); }
     setRunning(p > .5 && scrollY < pinStart + innerHeight);
     if (!running) drawGraph();
   }
