@@ -314,11 +314,12 @@ figure.figure { margin-inline: 0; }
 
 /* Declaration */
 .decl ol.np { list-style: none; counter-reset: np; }
-/* Outline: numbers hang at .5in, everything a paragraph owns (wrapped lines, its list) aligns at 1in */
-.decl ol.np > li { counter-increment: np; position: relative; padding-left: 1in; text-indent: 0; }
-.decl ol.np > li::before { content: counter(np) "."; position: absolute; left: .5in; }
-.decl .rows { list-style: none; padding-left: 0; }
+/* Pleading style: number at .5in, first line at 1in, wrapped lines back to the margin; the role list nests deeper, at 1.5in */
+.decl ol.np > li { counter-increment: np; position: relative; padding-left: 0; text-indent: 1in; }
+.decl ol.np > li::before { content: counter(np) "."; position: absolute; left: .5in; text-indent: 0; }
+.decl .rows { list-style: none; padding-left: 1.5in; }
 .decl .rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; text-indent: 0; }
+.decl .rows li > span:first-child { padding-left: 1.5em; text-indent: -1.5em; }
 .decl .rows .when { font-variant-numeric: tabular-nums; }
 .sig { display: grid; grid-template-columns: 1fr 1fr; }
 .sig .r { padding-left: 1em; }
@@ -430,8 +431,10 @@ figure.figure { margin-inline: 0; }
   .clip-photo .ph small { display: none; }
   .extab { display: none; }
   .filebar { padding-inline: 16px; }
-  .decl ol.np > li { padding-left: .55in; }
-  .decl ol.np > li::before { left: .2in; }
+  .decl ol.np > li { text-indent: .45in; }
+  .decl ol.np > li::before { left: .15in; }
+  .decl .rows { padding-left: .6in; }
+  .decl .rows li > span:first-child { padding-left: 1em; text-indent: -1em; }
   .decl .rows .when { font-size: 13px; }
   .index li a { grid-template-columns: minmax(0, 1fr) auto; }
   .index .d { grid-column: 1 / -1; grid-row: 2; }
@@ -939,8 +942,8 @@ figure.figure { margin-inline: 0; }
             <li><span>Reviewer, ICML AI for Law Workshop</span><span class="when">2026</span></li>
             <li><span>Reviewer, ACM SIGCSE Nifty Assignments</span><span class="when">2026</span></li>
             <li><span>Article Reviewer, Stanford Technology Law Review</span><span class="when">2026</span></li>
-            <li><span>Tech Ethics and Policy Fellow, Stanford HAI</span><span class="when">2025</span></li>
-            <li><span>Summer Research Fellow, Stanford SIEPR</span><span class="when">2023</span></li>
+            <li><span>Tech Ethics and Policy Fellow, Stanford Institute for Human-Centered Artificial Intelligence</span><span class="when">2025</span></li>
+            <li><span>Summer Research Fellow, Stanford Institute for Economic Policy Research</span><span class="when">2023</span></li>
           </ul>
         </li>
       </ol>
